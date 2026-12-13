@@ -1,0 +1,44 @@
+<section class="section page-width">
+  <h1 class="section__title display">{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+    <label for="SearchInput" class="visually-hidden">{{ 'search.placeholder' | t }}</label>
+    <input id="SearchInput" class="input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+    <input type="hidden" name="options[prefix]" value="last">
+    <button type="submit" class="button button--accent">{% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'general.search' | t }}</span></button>
+  </form>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by 16 -%}
+      <p class="kicker search__count">{{ 'search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+      {%- if search.results_count > 0 -%}
+        <ul class="grid grid--4" role="list">
+          {%- for item in search.results -%}
+            <li class="grid__item">
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- else -%}
+                <a href="{{ item.url }}" class="search-result">
+                  <span class="kicker">{{ item.object_type }}</span>
+                  <span class="search-result__title">{{ item.title | escape }}</span>
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+          {{ paginate | default_pagination: next: '&rarr;', previous: '&larr;' }}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "tag": "div",
+  "class": "section-main-search"
+}
+{% endschema %}

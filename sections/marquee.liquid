@@ -1,0 +1,58 @@
+{%- liquid
+  assign words = section.settings.text | split: ','
+-%}
+<div class="marquee marquee--{{ section.settings.style }}" aria-label="{{ section.settings.text | escape }}" role="img">
+  <div class="marquee__track" style="--marquee-speed: {{ section.settings.speed }}s" aria-hidden="true">
+    {%- for i in (1..2) -%}
+      <div class="marquee__group">
+        {%- for j in (1..3) -%}
+          {%- for word in words -%}
+            <span class="marquee__item">{{ word | strip | escape }}</span>
+            <span class="marquee__dot"></span>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Scrolling text",
+  "tag": "section",
+  "class": "section-marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Words",
+      "info": "Separate with commas.",
+      "default": "Push Past Your Limits, Built to Surpass Limits"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "accent", "label": "Accent" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "accent"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed (seconds per loop)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scrolling text"
+    }
+  ]
+}
+{% endschema %}

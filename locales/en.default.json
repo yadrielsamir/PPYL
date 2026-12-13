@@ -1,0 +1,116 @@
+{
+  "general": {
+    "tagged_with": "Tagged \"{{ tags }}\"",
+    "page": "Page {{ page }}",
+    "view_cart": "View cart",
+    "menu": "Menu",
+    "main_nav": "Main navigation",
+    "search": "Search",
+    "cart": "Cart",
+    "payment_methods": "Payment methods",
+    "pagination": "Pagination"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "added": "Added to your cart",
+      "error": "Something went wrong. Please try again.",
+      "from_price": "From {{ price }}",
+      "regular_price": "Regular price",
+      "on_sale": "Sale",
+      "colors_available": {
+        "one": "{{ count }} color available",
+        "other": "{{ count }} colors available"
+      },
+      "view_image": "View image {{ number }}",
+      "taxes_included": "Taxes included.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "quantity": "Quantity",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity"
+    }
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "View all",
+      "placeholder_title": "Your product here"
+    },
+    "newsletter": {
+      "success": "You are on the list. See you at the next run.",
+      "label": "Email address",
+      "button": "Sign up"
+    },
+    "club_story": {
+      "photo_placeholder": "Club photo",
+      "photo_hint": "Add a photo of the club in the theme editor: Club story > Image."
+    },
+    "about": {
+      "video_placeholder": "Brand video",
+      "video_hint": "Add your video in the theme editor: About story > Video.",
+      "play": "Play video",
+      "pause": "Pause video",
+      "mute": "Mute sound",
+      "unmute": "Turn sound on"
+    }
+  },
+  "collections": {
+    "general": {
+      "count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "no_matches": "No products match those filters."
+    },
+    "sorting": {
+      "title": "Sort by"
+    },
+    "filters": {
+      "clear_all": "Clear filters",
+      "apply": "Apply"
+    }
+  },
+  "cart": {
+    "title": "Your cart",
+    "remove": "Remove",
+    "note": "Order note",
+    "subtotal": "Subtotal",
+    "taxes_and_shipping": "Taxes and shipping calculated at checkout.",
+    "update": "Update cart",
+    "checkout": "Check out",
+    "continue": "Shop now",
+    "empty": "Your cart is empty."
+  },
+  "contact": {
+    "success": "Thanks for reaching out. We will get back to you soon.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search the store",
+    "results_count": {
+      "one": "{{ count }} result for \"{{ terms }}\"",
+      "other": "{{ count }} results for \"{{ terms }}\""
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Wrong turn",
+      "subtext": "This page took a detour. Let's get you back on course."
+    }
+  },
+  "blogs": {
+    "back": "Back to all posts"
+  },
+  "password": {
+    "enter": "Enter with password",
+    "label": "Password"
+  }
+}

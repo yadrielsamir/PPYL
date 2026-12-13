@@ -1,0 +1,51 @@
+<section class="section section--accent">
+  <div class="page-width newsletter">
+    <div>
+      <h2 class="section__title display">{{ section.settings.title | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- form 'customer', class: 'newsletter__form', id: 'NewsletterForm' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="newsletter__msg" role="status">{{ 'sections.newsletter.success' | t }}</p>
+      {%- else -%}
+        <label for="NewsletterEmail" class="visually-hidden">{{ 'sections.newsletter.label' | t }}</label>
+        <input id="NewsletterEmail" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'sections.newsletter.label' | t }}" class="input">
+        <button type="submit" class="button button--dark">{{ 'sections.newsletter.button' | t }}</button>
+        {%- if form.errors -%}
+          <p class="newsletter__msg newsletter__msg--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "div",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Don't miss the drop"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>The first drop lands 12.20.2026. Sign up to hear about it first.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

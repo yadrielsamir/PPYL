@@ -1,0 +1,17 @@
+{%- comment -%}
+  Outputs an inline background style for a color option value.
+  Uses Shopify swatches (set on the product's color option) when available,
+  and falls back to the value name as a CSS color (e.g. "Black", "Navy", "White").
+  Accepts: value (product option value)
+{%- endcomment -%}
+{%- liquid
+  if value.swatch.image
+    assign swatch_img = value.swatch.image | image_url: width: 60
+    echo 'background-image: url(' | append: swatch_img | append: '); background-size: cover;'
+  elsif value.swatch.color
+    echo 'background-color: ' | append: value.swatch.color | append: ';'
+  else
+    assign css_color = value | downcase | remove: ' ' | remove: '-'
+    echo 'background-color: ' | append: css_color | append: ';'
+  endif
+-%}

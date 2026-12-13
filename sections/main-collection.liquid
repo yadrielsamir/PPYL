@@ -1,0 +1,123 @@
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign total_active = 0
+  for filter in collection.filters
+    assign total_active = total_active | plus: filter.active_values.size
+  endfor
+-%}
+
+<section class="section page-width">
+  <div class="collection-hero">
+    <p class="kicker">{{ 'collections.general.count' | t: count: collection.products_count }}</p>
+    <h1 class="section__title display">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="rte collection-hero__desc">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- paginate collection.products by section.settings.per_page -%}
+    <form class="toolbar" id="CollectionFilters" data-collection-filters>
+      {%- if section.settings.enable_filters -%}
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'list' or filter.type == 'boolean' -%}
+            <details class="filter">
+              <summary class="filter__summary">
+                {{ filter.label | escape }}
+                {%- if filter.active_values.size > 0 %} <span class="filter__count">{{ filter.active_values.size }}</span>{% endif -%}
+              </summary>
+              <div class="filter__panel">
+                {%- for value in filter.values -%}
+                  <label class="filter__option{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                    <input
+                      type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                    >
+                    <span>{{ value.label | escape }} ({{ value.count }})</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+      <div class="toolbar__sort">
+        <label for="SortBy" class="toolbar__label">{{ 'collections.sorting.title' | t }}</label>
+        <select name="sort_by" id="SortBy" class="select">
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+
+      {%- if total_active > 0 -%}
+        <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="toolbar__clear">{{ 'collections.filters.clear_all' | t }}</a>
+      {%- endif -%}
+
+      <noscript><button type="submit" class="button">{{ 'collections.filters.apply' | t }}</button></noscript>
+    </form>
+
+    {%- if collection.products.size > 0 -%}
+      <ul class="grid grid--{{ section.settings.columns }}" role="list">
+        {%- for product in collection.products -%}
+          {%- liquid
+            assign lazy = true
+            if forloop.index <= 4
+              assign lazy = false
+            endif
+          -%}
+          <li class="grid__item">{% render 'product-card', product: product, lazy: lazy %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="empty">
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+        <a href="{{ collection.url }}" class="button">{{ 'collections.filters.clear_all' | t }}</a>
+      </div>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+        {{ paginate | default_pagination: next: '&rarr;', previous: '&larr;' }}
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "div",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filters",
+      "label": "Enable filters",
+      "info": "Set up filters (like Color) in the Shopify Search and Discovery app.",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

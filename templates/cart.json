@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "main-cart", "settings": { "show_note": false, "show_dynamic_checkout": true } } },
+  "order": ["main"]
+}

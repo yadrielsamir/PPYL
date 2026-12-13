@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "about-story",
+      "settings": {
+        "kicker": "",
+        "title": "Born from a mindset.",
+        "text": "<p>PPYL was born from a mindset: there's always a version of you capable of giving a little more. It's built for the days when no one is watching and no one is pushing you, and you keep going anyway.</p><p>Getting better doesn't always feel good. Growth takes time. Most of the time, progress is just doing what you know you have to do, even when you don't feel like it.</p><p>It doesn't matter where you start. What matters is that you keep moving, that you don't settle, and that you find out what you're capable of when you ask a little more of yourself.</p><p>Every limit you break brings you closer to a better version of you. That's what we make gear for.</p>",
+        "closing": "Push Past Your Limits.",
+        "show_signature": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

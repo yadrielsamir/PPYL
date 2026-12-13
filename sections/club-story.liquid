@@ -1,0 +1,123 @@
+<section class="section page-width">
+  <div class="story{% if section.settings.image_right %} story--reverse{% endif %}">
+    <div class="story__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'lazy',
+            widths: '600, 900, 1200, 1400',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            class: 'story__img'
+        }}
+      {%- else -%}
+        <div class="photo-placeholder">
+          {% render 'icon', name: 'image' %}
+          <span class="photo-placeholder__label">{{ 'sections.club_story.photo_placeholder' | t }}</span>
+          {%- if request.design_mode -%}
+            <span class="photo-placeholder__hint">{{ 'sections.club_story.photo_hint' | t }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="story__content">
+      {%- if section.settings.kicker != blank -%}
+        <p class="kicker">{{ section.settings.kicker | escape }}</p>
+      {%- endif -%}
+      <h2 class="section__title display">{{ section.settings.title | escape }}</h2>
+      <div class="rte">{{ section.settings.text }}</div>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="schedule" role="list">
+          {%- for block in section.blocks -%}
+            <li class="schedule__row" {{ block.shopify_attributes }}>
+              <span class="schedule__day">{{ block.settings.day | escape }}</span>
+              <span class="schedule__what">{{ block.settings.what | escape }}</span>
+              <span class="schedule__where">{{ block.settings.where | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        {%- assign follow_link = section.settings.button_link | default: settings.social_instagram -%}
+        <a href="{{ follow_link }}" class="button story__button"{% if follow_link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Club story",
+  "tag": "div",
+  "class": "section-story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_right",
+      "label": "Image on the right",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small text above heading",
+      "default": "The club"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "More than a hat"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>PPYL started as a handful of friends chasing sunrise miles. Now we are a crew of runners at every pace who show up for each other. Every hat you buy keeps our group runs free and open to anyone.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Follow the club"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Leave empty to use the Instagram link from Theme settings > Social media."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "run",
+      "name": "Weekly run",
+      "settings": [
+        { "type": "text", "id": "day", "label": "Day and time", "default": "Tue 5:30 AM" },
+        { "type": "text", "id": "what", "label": "Run", "default": "Easy 5K" },
+        { "type": "text", "id": "where", "label": "Meeting spot", "default": "Meeting spot" }
+      ]
+    }
+  ],
+  "max_blocks": 7,
+  "presets": [
+    {
+      "name": "Club story",
+      "blocks": [
+        { "type": "run", "settings": { "day": "Tue 5:30 AM", "what": "Easy 5K", "where": "Add your meeting spot" } },
+        { "type": "run", "settings": { "day": "Thu 5:30 AM", "what": "Speed work", "where": "Add your meeting spot" } },
+        { "type": "run", "settings": { "day": "Sat 6:00 AM", "what": "Long run", "where": "Add your meeting spot" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

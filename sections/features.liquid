@@ -1,0 +1,89 @@
+<section class="section section--{{ section.settings.color }}">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="section__title display features__title">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+    <ul class="features" role="list">
+      {%- for block in section.blocks -%}
+        <li class="feature" {{ block.shopify_attributes }}>
+          <span class="feature__icon">{% render 'icon', name: block.settings.icon %}</span>
+          <h3 class="feature__title">{{ block.settings.title | escape }}</h3>
+          <p class="feature__text">{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product features",
+  "tag": "div",
+  "class": "section-features",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Made for the miles"
+    },
+    {
+      "type": "select",
+      "id": "color",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "dark"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "feather", "label": "Lightweight" },
+            { "value": "droplet", "label": "Sweat wicking" },
+            { "value": "sun", "label": "Sun protection" },
+            { "value": "adjust", "label": "Adjustable" },
+            { "value": "wash", "label": "Washable" },
+            { "value": "truck", "label": "Shipping" },
+            { "value": "runner", "label": "Runner" }
+          ],
+          "default": "feather"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Lightweight"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "So light you forget it is there."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Product features",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "feather", "title": "Lightweight", "text": "Quick dry fabric that disappears on long runs." } },
+        { "type": "feature", "settings": { "icon": "droplet", "title": "Sweat wicking", "text": "Built in sweatband keeps it out of your eyes." } },
+        { "type": "feature", "settings": { "icon": "sun", "title": "Sun ready", "text": "Shade for those Caribbean noon miles." } },
+        { "type": "feature", "settings": { "icon": "adjust", "title": "One size fits most", "text": "Adjustable strap for a locked in fit." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,142 @@
+{%- liquid
+  assign heading_lines = section.settings.heading | newline_to_br | split: '<br />'
+-%}
+<section class="hero{% if section.settings.image != blank %} hero--image{% endif %} hero--{{ section.settings.height }}">
+  <div class="hero__media" aria-hidden="true">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          widths: '750, 1100, 1500, 1800, 2400',
+          sizes: '100vw',
+          class: 'hero__img',
+          alt: ''
+      }}
+      <div class="hero__overlay" style="opacity: {{ section.settings.overlay | divided_by: 100.0 }}"></div>
+    {%- else -%}
+      <div class="hero__track"></div>
+    {%- endif -%}
+  </div>
+
+  <div class="page-width hero__content">
+    {%- if section.settings.kicker != blank -%}
+      <p class="kicker">{{ section.settings.kicker | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.show_logo -%}
+      <h2 class="hero__logo-wrap">
+        <img src="{{ 'ppyl-lockup-white.png' | asset_url }}" alt="{{ section.settings.heading | newline_to_br | strip_html | escape }}" class="hero__logo" width="984" height="264">
+      </h2>
+    {%- else -%}
+    <h2 class="hero__heading display">
+      {%- for line in heading_lines -%}
+        <span class="hero__line">{{ line | strip | escape }}</span>
+      {%- endfor -%}
+    </h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="hero__text rte">{{ section.settings.text }}</div>
+    {%- endif -%}
+    <div class="hero__actions">
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="button button--accent">
+          {{ section.settings.button_label | escape }} {% render 'icon', name: 'arrow' %}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.button2_label != blank -%}
+        <a href="{{ section.settings.button2_link }}" class="button button--ghost">{{ section.settings.button2_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image",
+      "info": "A wide photo of the club running works best. Leave empty for the track graphic."
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Image darkness",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "options": [
+        { "value": "medium", "label": "Medium" },
+        { "value": "tall", "label": "Tall" },
+        { "value": "full", "label": "Full screen" }
+      ],
+      "default": "tall"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small text above heading",
+      "default": "First drop 12.20.2026"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "Show PPYL logo instead of heading text",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "The first line is large. Lines after it are small and spaced out.",
+      "default": "PPYL\nPush Past Your Limits"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Built to surpass limits. Lightweight 5 panel run caps for every mile.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop the drop"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Second button label",
+      "default": "Join a run"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Second button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

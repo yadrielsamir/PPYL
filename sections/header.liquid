@@ -1,0 +1,64 @@
+<header class="header" {{ section.shopify_attributes }}>
+  <div class="page-width header__inner">
+    <button class="header__toggle" type="button" aria-controls="MobileNav" aria-expanded="false" data-menu-toggle>
+      <span class="visually-hidden">{{ 'general.menu' | t }}</span>
+      <span class="header__toggle-open">{% render 'icon', name: 'menu' %}</span>
+      <span class="header__toggle-close">{% render 'icon', name: 'close' %}</span>
+    </button>
+
+    {%- if request.page_type == 'index' -%}<h1 class="header__brand">{%- else -%}<div class="header__brand">{%- endif -%}
+      <a href="{{ routes.root_url }}" class="logo">
+        {%- if settings.logo != blank -%}
+          {%- assign logo_width_2x = settings.logo_width | times: 2 -%}
+          {{
+            settings.logo
+            | image_url: width: logo_width_2x
+            | image_tag: width: settings.logo_width, alt: shop.name, class: 'logo__img', loading: 'eager'
+          }}
+        {%- else -%}
+          <img src="{{ 'ppyl-logo-black.png' | asset_url }}" alt="{{ shop.name | escape }}" class="logo__img logo__img--default" width="{{ settings.logo_width }}" height="{{ settings.logo_width | times: 161 | divided_by: 915 }}">
+          <span class="logo__sub">{{ settings.tagline | escape }}</span>
+        {%- endif -%}
+      </a>
+    {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+
+    <nav class="header__nav" id="MobileNav" aria-label="{{ 'general.main_nav' | t }}">
+      <ul class="nav">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}" class="nav__link{% if link.active or link.child_active %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>
+              {{- link.title | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header__icons">
+      <a href="{{ routes.search_url }}" class="header__icon">
+        <span class="visually-hidden">{{ 'general.search' | t }}</span>
+        {% render 'icon', name: 'search' %}
+      </a>
+      <a href="{{ routes.cart_url }}" class="header__icon header__cart">
+        <span class="visually-hidden">{{ 'general.cart' | t }}</span>
+        {% render 'icon', name: 'cart' %}
+        <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

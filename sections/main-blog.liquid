@@ -1,0 +1,36 @@
+<section class="section page-width">
+  <h1 class="section__title display">{{ blog.title | escape }}</h1>
+  {%- paginate blog.articles by 9 -%}
+    <ul class="grid grid--3" role="list">
+      {%- for article in blog.articles -%}
+        <li class="grid__item">
+          <a href="{{ article.url }}" class="post-card">
+            <div class="post-card__media">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 750px) 33vw, 100vw' }}
+              {%- else -%}
+                <div class="story__placeholder"><img src="{{ 'ppyl-logo-white.png' | asset_url }}" alt="" class="story__placeholder-logo" width="200" height="35" loading="lazy"></div>
+              {%- endif -%}
+            </div>
+            <p class="kicker">{{ article.published_at | time_tag: format: 'date' }}</p>
+            <h2 class="post-card__title">{{ article.title | escape }}</h2>
+            <p class="post-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+        {{ paginate | default_pagination: next: '&rarr;', previous: '&larr;' }}
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "tag": "div",
+  "class": "section-main-blog"
+}
+{% endschema %}

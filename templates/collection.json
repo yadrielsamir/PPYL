@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-collection", "settings": { "per_page": 16, "columns": 4, "enable_filters": true } },
+    "marquee": { "type": "marquee", "settings": { "text": "Push Past Your Limits, PPYL Run Club", "style": "dark", "speed": 30 } }
+  },
+  "order": ["main", "marquee"]
+}

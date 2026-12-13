@@ -1,0 +1,98 @@
+<footer class="footer section--dark" {{ section.shopify_attributes }}>
+  <div class="page-width footer__grid">
+    <div class="footer__brand">
+      <img src="{{ 'ppyl-logo-white.png' | asset_url }}" alt="{{ shop.name | escape }}" class="footer__logo" width="240" height="42">
+      <p class="footer__tag">{{ settings.tagline | escape }}</p>
+      {%- if section.settings.blurb != blank -%}
+        <div class="footer__blurb rte">{{ section.settings.blurb }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.menu != blank -%}
+      <nav class="footer__col" aria-label="{{ section.settings.menu.title | escape }}">
+        <h2 class="footer__heading">{{ section.settings.menu_heading | escape }}</h2>
+        <ul class="footer__links">
+          {%- for link in section.settings.menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- liquid
+      assign has_social = false
+      if settings.social_instagram != blank or settings.social_strava != blank or settings.social_tiktok != blank or settings.social_facebook != blank
+        assign has_social = true
+      endif
+    -%}
+    {%- if has_social -%}
+    <div class="footer__col">
+      <h2 class="footer__heading">{{ section.settings.social_heading | escape }}</h2>
+      <ul class="footer__social">
+        {%- if settings.social_instagram != blank -%}
+          <li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">{% render 'icon', name: 'instagram' %}<span>Instagram</span></a></li>
+        {%- endif -%}
+        {%- if settings.social_strava != blank -%}
+          <li><a href="{{ settings.social_strava }}" target="_blank" rel="noopener">{% render 'icon', name: 'strava' %}<span>Strava</span></a></li>
+        {%- endif -%}
+        {%- if settings.social_tiktok != blank -%}
+          <li><a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">{% render 'icon', name: 'tiktok' %}<span>TikTok</span></a></li>
+        {%- endif -%}
+        {%- if settings.social_facebook != blank -%}
+          <li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener">{% render 'icon', name: 'facebook' %}<span>Facebook</span></a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+    {%- endif -%}
+  </div>
+
+  <div class="page-width footer__bottom">
+    <small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}. {{ powered_by_link }}</small>
+    {%- if section.settings.show_payment_icons -%}
+      <ul class="footer__payments" aria-label="{{ 'general.payment_methods' | t }}">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "blurb",
+      "label": "About text",
+      "default": "<p>Run caps built to surpass limits. Made for the PPYL community and everyone chasing their next mile.</p>"
+    },
+    {
+      "type": "text",
+      "id": "menu_heading",
+      "label": "Menu heading",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "footer"
+    },
+    {
+      "type": "text",
+      "id": "social_heading",
+      "label": "Social heading",
+      "default": "Run with us"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+<article class="section page-width page-width--narrow">
+  <p class="kicker">{{ article.published_at | time_tag: format: 'date' }}</p>
+  <h1 class="section__title display">{{ article.title | escape }}</h1>
+  {%- if article.image -%}
+    <div class="article__media">
+      {{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1600', sizes: '(min-width: 800px) 800px, 100vw' }}
+    </div>
+  {%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+  <a href="{{ blog.url }}" class="link-arrow">{{ 'blogs.back' | t }} {% render 'icon', name: 'arrow' %}</a>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "div",
+  "class": "section-main-article"
+}
+{% endschema %}

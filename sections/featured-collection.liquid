@@ -1,0 +1,93 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign products_to_show = section.settings.products_to_show
+-%}
+<section class="section page-width">
+  <div class="section__head">
+    <div>
+      {%- if section.settings.kicker != blank -%}
+        <p class="kicker">{{ section.settings.kicker | escape }}</p>
+      {%- endif -%}
+      <h2 class="section__title display">{{ section.settings.title | escape }}</h2>
+    </div>
+    {%- if collection != blank and section.settings.show_view_all -%}
+      <a href="{{ collection.url }}" class="link-arrow">{{ 'sections.featured_collection.view_all' | t }} {% render 'icon', name: 'arrow' %}</a>
+    {%- endif -%}
+  </div>
+
+  <ul class="grid grid--{{ section.settings.columns }}" role="list">
+    {%- if collection != blank and collection.products_count > 0 -%}
+      {%- for product in collection.products limit: products_to_show -%}
+        <li class="grid__item">{% render 'product-card', product: product %}</li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..4) -%}
+        <li class="grid__item">
+          <div class="card">
+            <div class="card__media"><div class="card__placeholder">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div></div>
+            <div class="card__info">
+              <h3 class="card__title">{{ 'sections.featured_collection.placeholder_title' | t }}</h3>
+              <div class="price"><span class="price__current">{{ 2800 | money }}</span></div>
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "tag": "div",
+  "class": "section-featured",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small text above heading",
+      "default": "First drop"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Colorways"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all link",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,126 @@
+<section class="section about">
+  <div class="page-width">
+    <div class="about__head">
+      {%- if section.settings.kicker != blank -%}
+        <p class="kicker">{{ section.settings.kicker | escape }}</p>
+      {%- endif -%}
+      <h1 class="section__title display">{{ section.settings.title | escape }}</h1>
+    </div>
+
+    <div class="about__video">
+      {%- if section.settings.video != blank -%}
+        {%- liquid
+          assign video = section.settings.video
+          assign best_source = nil
+          assign best_height = 0
+          for source in video.sources
+            if source.format == 'mp4' and source.height > best_height
+              assign best_source = source
+              assign best_height = source.height
+            endif
+          endfor
+        -%}
+        <div class="player" data-player>
+          {%- if best_source -%}
+            <video class="about__video-el" poster="{{ video.preview_image | image_url: width: 1920 }}" autoplay muted loop playsinline preload="auto">
+              <source src="{{ best_source.url }}" type="{{ best_source.mime_type }}">
+            </video>
+          {%- else -%}
+            {{ video | video_tag: image_size: '1920x', autoplay: true, loop: true, muted: true, class: 'about__video-el' }}
+          {%- endif -%}
+
+          <button type="button" class="player__play" data-player-play aria-label="{{ 'sections.about.play' | t }}">
+            <svg class="player__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <svg class="player__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+
+          <button type="button" class="player__mute" data-player-mute aria-label="{{ 'sections.about.mute' | t }}">
+            <svg class="player__icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            <svg class="player__icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+          </button>
+        </div>
+      {%- else -%}
+        <div class="photo-placeholder about__video-placeholder">
+          {% render 'icon', name: 'image' %}
+          <span class="photo-placeholder__label">{{ 'sections.about.video_placeholder' | t }}</span>
+          {%- if request.design_mode -%}
+            <span class="photo-placeholder__hint">{{ 'sections.about.video_hint' | t }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="about__body">
+      <div class="rte about__text">{{ section.settings.text }}</div>
+      {%- if section.settings.closing != blank -%}
+        <p class="about__closing display">{{ section.settings.closing | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.show_signature -%}
+        <img src="{{ 'ppyl-logo-black.png' | asset_url }}" alt="{{ shop.name | escape }}" class="about__signature" width="140" height="25" loading="lazy">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ section.id }} [data-player]');
+    if (!root) return;
+    var video = root.querySelector('video');
+    var play = root.querySelector('[data-player-play]');
+    var mute = root.querySelector('[data-player-mute]');
+    if (!video) return;
+    video.removeAttribute('controls');
+    // Start muted and looping; browsers only allow autoplay without sound
+    video.muted = true;
+    video.loop = true;
+    video.setAttribute('playsinline', '');
+
+    function sync() {
+      root.classList.toggle('is-playing', !video.paused);
+      root.classList.toggle('is-muted', video.muted);
+      play.setAttribute('aria-label', video.paused ? {{ 'sections.about.play' | t | json }} : {{ 'sections.about.pause' | t | json }});
+      mute.setAttribute('aria-label', video.muted ? {{ 'sections.about.unmute' | t | json }} : {{ 'sections.about.mute' | t | json }});
+    }
+    function toggle() { if (video.paused) { video.play(); } else { video.pause(); } }
+
+    play.addEventListener('click', toggle);
+    video.addEventListener('click', toggle);
+    mute.addEventListener('click', function () { video.muted = !video.muted; sync(); });
+    ['play', 'playing', 'pause', 'ended', 'volumechange'].forEach(function (e) { video.addEventListener(e, sync); });
+    sync();
+
+    // Try to autoplay. If the phone blocks it (e.g. iPhone Low Power Mode), the play button stays visible.
+    var attempt = video.play();
+    if (attempt && attempt.catch) attempt.catch(function () { sync(); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "About story",
+  "tag": "div",
+  "class": "section-about",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Small text above heading" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Born from a mindset." },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Upload your video in Content > Files, then pick it here."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>PPYL was born from a mindset: there's always a version of you capable of giving a little more.</p>"
+    },
+    { "type": "text", "id": "closing", "label": "Closing line", "default": "Push Past Your Limits." },
+    { "type": "checkbox", "id": "show_signature", "label": "Show PPYL logo signature", "default": true }
+  ],
+  "presets": [
+    { "name": "About story" }
+  ]
+}
+{% endschema %}

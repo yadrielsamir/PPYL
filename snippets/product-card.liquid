@@ -1,0 +1,74 @@
+{%- comment -%}
+  Product card for grids.
+  Accepts:
+  - product: product object
+  - lazy: boolean, lazy load images (default true)
+{%- endcomment -%}
+{%- liquid
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+  assign card_alt = product.featured_media.alt | default: product.title
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+<div class="card">
+  <a href="{{ product.url }}" class="card__media{% if settings.card_show_second_image and product.media[1] %} card__media--hover{% endif %}">
+    {%- if product.featured_media -%}
+      {{
+        product.featured_media
+        | image_url: width: 900
+        | image_tag:
+          loading: loading,
+          widths: '300, 450, 600, 900',
+          sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+          class: 'card__img',
+          alt: card_alt
+      }}
+      {%- if settings.card_show_second_image and product.media[1] -%}
+        {{
+          product.media[1]
+          | image_url: width: 900
+          | image_tag:
+            loading: 'lazy',
+            widths: '300, 450, 600, 900',
+            sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+            class: 'card__img card__img--alt',
+            alt: ''
+        }}
+      {%- endif -%}
+    {%- else -%}
+      <div class="card__placeholder">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+    {%- endif -%}
+
+    {%- if product.available == false -%}
+      <span class="badge badge--muted">{{ 'products.product.sold_out' | t }}</span>
+    {%- elsif on_sale -%}
+      <span class="badge">{{ 'products.product.on_sale' | t }}</span>
+    {%- endif -%}
+  </a>
+
+  <div class="card__info">
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {% render 'price', product: product %}
+
+    {%- if settings.card_show_swatches -%}
+      {%- for option in product.options_with_values -%}
+        {%- assign option_name = option.name | downcase -%}
+        {%- if option_name == 'color' or option_name == 'colour' -%}
+          <ul class="card__swatches" aria-label="{{ 'products.product.colors_available' | t: count: option.values.size }}">
+            {%- for value in option.values limit: 5 -%}
+              <li class="swatch swatch--sm" style="{% render 'swatch-style', value: value %}" title="{{ value | escape }}"></li>
+            {%- endfor -%}
+            {%- if option.values.size > 5 -%}
+              <li class="card__swatch-more">+{{ option.values.size | minus: 5 }}</li>
+            {%- endif -%}
+          </ul>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>

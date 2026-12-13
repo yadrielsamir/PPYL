@@ -1,0 +1,30 @@
+{%- comment -%}
+  Renders a product price with sale and sold out states.
+  Accepts:
+  - product: product object (required)
+  - variant: optional variant to price instead of product
+{%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign price = target.price
+  assign compare_at = target.compare_at_price
+  if variant == blank and product.price_varies
+    assign price = product.price_min
+    assign compare_at = product.compare_at_price_min
+  endif
+  assign on_sale = false
+  if compare_at > price
+    assign on_sale = true
+  endif
+-%}
+<div class="price{% if on_sale %} price--sale{% endif %}" data-price>
+  {%- if variant == blank and product.price_varies -%}
+    {%- assign price_money = price | money -%}
+    <span class="price__current">{{ 'products.product.from_price' | t: price: price_money }}</span>
+  {%- else -%}
+    <span class="price__current">{{ price | money }}</span>
+  {%- endif -%}
+  {%- if on_sale -%}
+    <s class="price__compare"><span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>{{ compare_at | money }}</s>
+  {%- endif -%}
+</div>

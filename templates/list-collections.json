@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "main-list-collections", "settings": { "title": "Shop" } } },
+  "order": ["main"]
+}

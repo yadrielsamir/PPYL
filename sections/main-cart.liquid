@@ -1,0 +1,107 @@
+<section class="section page-width cart-page">
+  <h1 class="section__title display">{{ 'cart.title' | t }}</h1>
+
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" id="CartForm" class="cart" novalidate data-cart-form>
+      <ul class="cart__items" role="list">
+        {%- for item in cart.items -%}
+          <li class="cart-item">
+            <a href="{{ item.url }}" class="cart-item__media">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: item.product.title }}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </a>
+
+            <div class="cart-item__info">
+              <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title | escape }}</a>
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="cart-item__variant">
+                  {%- for option in item.options_with_values -%}
+                    {{ option.name | escape }}: {{ option.value | escape }}{% unless forloop.last %} / {% endunless %}
+                  {%- endfor -%}
+                </p>
+              {%- endunless -%}
+              {%- for property in item.properties -%}
+                {%- assign first_char = property.first | slice: 0 -%}
+                {%- if property.last != blank and first_char != '_' -%}
+                  <p class="cart-item__variant">{{ property.first | escape }}: {{ property.last | escape }}</p>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- for discount in item.line_level_discount_allocations -%}
+                <p class="cart-item__discount">{{ discount.discount_application.title | escape }} (-{{ discount.amount | money }})</p>
+              {%- endfor -%}
+
+              <div class="cart-item__row">
+                <div class="quantity quantity--sm" data-quantity>
+                  <button type="button" class="quantity__btn" data-qty-change="-1" aria-label="{{ 'products.product.decrease' | t }}">{% render 'icon', name: 'minus' %}</button>
+                  <input
+                    class="quantity__input"
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    inputmode="numeric"
+                    aria-label="{{ 'products.product.quantity' | t }}"
+                    data-cart-qty
+                  >
+                  <button type="button" class="quantity__btn" data-qty-change="1" aria-label="{{ 'products.product.increase' | t }}">{% render 'icon', name: 'plus' %}</button>
+                </div>
+                <a href="{{ item.url_to_remove }}" class="cart-item__remove">{{ 'cart.remove' | t }}</a>
+              </div>
+            </div>
+
+            <div class="cart-item__price">
+              {%- if item.original_line_price != item.final_line_price -%}
+                <s class="price__compare">{{ item.original_line_price | money }}</s>
+              {%- endif -%}
+              <span>{{ item.final_line_price | money }}</span>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="cart__summary">
+        {%- if section.settings.show_note -%}
+          <label for="CartNote" class="option__label">{{ 'cart.note' | t }}</label>
+          <textarea id="CartNote" name="note" class="input textarea" rows="3">{{ cart.note }}</textarea>
+        {%- endif -%}
+
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <p class="cart__line"><span>{{ discount.title | escape }}</span><span>-{{ discount.total_allocated_amount | money }}</span></p>
+        {%- endfor -%}
+
+        <p class="cart__line cart__total">
+          <span>{{ 'cart.subtotal' | t }}</span>
+          <span>{{ cart.total_price | money_with_currency }}</span>
+        </p>
+        <p class="cart__note-small">{{ 'cart.taxes_and_shipping' | t }}</p>
+
+        <noscript><button type="submit" name="update" class="button button--full">{{ 'cart.update' | t }}</button></noscript>
+        <button type="submit" name="checkout" class="button button--accent button--full">{{ 'cart.checkout' | t }}</button>
+        {%- if additional_checkout_buttons and section.settings.show_dynamic_checkout -%}
+          <div class="cart__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
+        <a href="{{ routes.all_products_collection_url }}" class="link-arrow cart__continue">{{ 'cart.continue' | t }} {% render 'icon', name: 'arrow' %}</a>
+      </div>
+    </form>
+  {%- else -%}
+    <div class="empty">
+      <p>{{ 'cart.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="button button--accent">{{ 'cart.continue' | t }}</a>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "div",
+  "class": "section-main-cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_note", "label": "Enable order notes", "default": false },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true }
+  ]
+}
+{% endschema %}

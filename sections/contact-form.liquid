@@ -1,0 +1,39 @@
+<section class="section page-width page-width--narrow">
+  <h2 class="section__title display">{{ section.settings.title | escape }}</h2>
+  {%- form 'contact', class: 'contact-form', id: 'ContactForm' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="form-success" role="status">{{ 'contact.success' | t }}</p>
+    {%- elsif form.errors -%}
+      <div class="form-error" role="alert">{{ form.errors | default_errors }}</div>
+    {%- endif -%}
+    <div class="contact-form__row">
+      <div class="field">
+        <label for="ContactName">{{ 'contact.name' | t }}</label>
+        <input id="ContactName" class="input" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+      </div>
+      <div class="field">
+        <label for="ContactEmail">{{ 'contact.email' | t }} *</label>
+        <input id="ContactEmail" class="input" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+      </div>
+    </div>
+    <div class="field">
+      <label for="ContactBody">{{ 'contact.message' | t }}</label>
+      <textarea id="ContactBody" class="input textarea" name="contact[body]" rows="6">{{ form.body }}</textarea>
+    </div>
+    <button type="submit" class="button button--accent">{{ 'contact.send' | t }}</button>
+  {%- endform -%}
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "div",
+  "class": "section-contact",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Get in touch" }
+  ],
+  "presets": [
+    { "name": "Contact form" }
+  ]
+}
+{% endschema %}

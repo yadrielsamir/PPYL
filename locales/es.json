@@ -1,0 +1,116 @@
+{
+  "general": {
+    "tagged_with": "Etiquetado \"{{ tags }}\"",
+    "page": "Página {{ page }}",
+    "view_cart": "Ver carrito",
+    "menu": "Menú",
+    "main_nav": "Navegación principal",
+    "search": "Buscar",
+    "cart": "Carrito",
+    "payment_methods": "Métodos de pago",
+    "pagination": "Paginación"
+  },
+  "accessibility": {
+    "skip_to_content": "Ir al contenido"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Añadir al carrito",
+      "sold_out": "Agotado",
+      "unavailable": "No disponible",
+      "added": "Añadido a tu carrito",
+      "error": "Algo salió mal. Inténtalo de nuevo.",
+      "from_price": "Desde {{ price }}",
+      "regular_price": "Precio regular",
+      "on_sale": "Oferta",
+      "colors_available": {
+        "one": "{{ count }} color disponible",
+        "other": "{{ count }} colores disponibles"
+      },
+      "view_image": "Ver imagen {{ number }}",
+      "taxes_included": "Impuestos incluidos.",
+      "shipping_policy_html": "El <a href=\"{{ link }}\">envío</a> se calcula al pagar.",
+      "quantity": "Cantidad",
+      "decrease": "Reducir cantidad",
+      "increase": "Aumentar cantidad"
+    }
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "Ver todo",
+      "placeholder_title": "Tu producto aquí"
+    },
+    "newsletter": {
+      "success": "Ya estás en la lista. Nos vemos en la próxima corrida.",
+      "label": "Correo electrónico",
+      "button": "Suscribirme"
+    },
+    "club_story": {
+      "photo_placeholder": "Foto del club",
+      "photo_hint": "Añade una foto del club en el editor del tema: Club story > Image."
+    },
+    "about": {
+      "video_placeholder": "Video de la marca",
+      "video_hint": "Añade tu video en el editor del tema: About story > Video.",
+      "play": "Reproducir video",
+      "pause": "Pausar video",
+      "mute": "Silenciar",
+      "unmute": "Activar sonido"
+    }
+  },
+  "collections": {
+    "general": {
+      "count": {
+        "one": "{{ count }} producto",
+        "other": "{{ count }} productos"
+      },
+      "no_matches": "Ningún producto coincide con esos filtros."
+    },
+    "sorting": {
+      "title": "Ordenar por"
+    },
+    "filters": {
+      "clear_all": "Borrar filtros",
+      "apply": "Aplicar"
+    }
+  },
+  "cart": {
+    "title": "Tu carrito",
+    "remove": "Eliminar",
+    "note": "Nota del pedido",
+    "subtotal": "Subtotal",
+    "taxes_and_shipping": "Impuestos y envío se calculan al pagar.",
+    "update": "Actualizar carrito",
+    "checkout": "Pagar",
+    "continue": "Ver la tienda",
+    "empty": "Tu carrito está vacío."
+  },
+  "contact": {
+    "success": "Gracias por escribirnos. Te responderemos pronto.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "message": "Mensaje",
+    "send": "Enviar"
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar en la tienda",
+    "results_count": {
+      "one": "{{ count }} resultado para \"{{ terms }}\"",
+      "other": "{{ count }} resultados para \"{{ terms }}\""
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Te desviaste",
+      "subtext": "Esta página tomó otra ruta. Volvamos al camino."
+    }
+  },
+  "blogs": {
+    "back": "Volver a todas las publicaciones"
+  },
+  "password": {
+    "enter": "Entrar con contraseña",
+    "label": "Contraseña"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "logo_width": 120,
+      "tagline": "Built to Surpass Limits",
+      "color_background": "#FFFFFF",
+      "color_text": "#0B0B0C",
+      "color_accent": "#2F6BD8",
+      "color_accent_text": "#FFFFFF",
+      "color_dark": "#0B0B0C",
+      "color_dark_text": "#FFFFFF",
+      "page_width": 1300,
+      "corner_radius": 2,
+      "card_show_second_image": true,
+      "card_show_swatches": true,
+      "social_instagram": "https://www.instagram.com/ppyl_brand/"
+    }
+  }
+}
