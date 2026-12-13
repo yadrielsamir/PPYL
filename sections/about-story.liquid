@@ -90,9 +90,36 @@
     ['play', 'playing', 'pause', 'ended', 'volumechange'].forEach(function (e) { video.addEventListener(e, sync); });
     sync();
 
-    // Try to autoplay. If the phone blocks it (e.g. iPhone Low Power Mode), the play button stays visible.
-    var attempt = video.play();
-    if (attempt && attempt.catch) attempt.catch(function () { sync(); });
+    // Autoplay: keep trying until it starts. Browsers only allow muted autoplay,
+    // and some phones (e.g. iPhone Low Power Mode) wait for the first tap on the page.
+    var userPaused = false;
+    video.autoplay = true;
+    function tryPlay() {
+      if (userPaused || !video.paused) return;
+      video.muted = video.muted || !root.dataset.soundOn;
+      var attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(function () { sync(); });
+    }
+    play.addEventListener('click', function () { userPaused = video.paused ? false : true; }, true);
+    video.addEventListener('click', function () { userPaused = video.paused ? false : true; }, true);
+    mute.addEventListener('click', function () { if (!video.muted) root.dataset.soundOn = '1'; });
+    ['loadedmetadata', 'loadeddata', 'canplay'].forEach(function (e) { video.addEventListener(e, tryPlay); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting) tryPlay(); });
+      }, { threshold: 0.25 });
+      io.observe(video);
+    }
+    function firstGesture(e) {
+      // Taps on the player's own buttons are handled by those buttons
+      if (e && e.target && root.contains(e.target)) return;
+      tryPlay();
+      ['touchstart', 'pointerdown', 'keydown'].forEach(function (e) { document.removeEventListener(e, firstGesture, true); });
+    }
+    ['touchstart', 'pointerdown', 'keydown'].forEach(function (e) { document.addEventListener(e, firstGesture, { capture: true, passive: true }); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+    document.addEventListener('shopify:section:load', tryPlay);
+    tryPlay();
   })();
 </script>
 
