@@ -117,6 +117,7 @@
       "hours": "Horas",
       "minutes": "Minutos",
       "seconds": "Segundos"
-    }
+    },
+    "signup_success": "Ya estás dentro. Te avisaremos por email en cuanto salga el drop."
   }
 }

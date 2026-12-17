@@ -685,3 +685,15 @@ input:checked + .swatch-label { border-color: var(--color-text); }
 .password .newsletter__form { flex-wrap: nowrap; width: 100%; max-width: 30rem; margin: 0 auto; }
 .password .newsletter__form .input { flex: 1 1 auto; min-width: 0; }
 .password .newsletter__form .button { flex: 0 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+.password__success {
+  width: 100%;
+  text-align: center;
+  font-family: 'PPYL Display', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  padding: 1rem 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
