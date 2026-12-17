@@ -680,3 +680,8 @@ input:checked + .swatch-label { border-color: var(--color-text); }
 .countdown__note { font-family: 'PPYL Display', sans-serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted); }
 .countdown__live { font-family: 'PPYL Display', sans-serif; font-size: 1.2rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .countdown.is-done { opacity: 0.5; }
+
+/* Password page: keep the Sign up button on the same line as the email box */
+.password .newsletter__form { flex-wrap: nowrap; width: 100%; max-width: 30rem; margin: 0 auto; }
+.password .newsletter__form .input { flex: 1 1 auto; min-width: 0; }
+.password .newsletter__form .button { flex: 0 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
