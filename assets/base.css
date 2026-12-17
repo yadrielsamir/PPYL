@@ -662,3 +662,21 @@ input:checked + .swatch-label { border-color: var(--color-text); }
 .player__icon-muted { display: none; }
 .player.is-muted .player__icon-sound { display: none; }
 .player.is-muted .player__icon-muted { display: block; }
+
+/* ---------- Drop countdown ---------- */
+.countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; width: 100%; max-width: 30rem; }
+.countdown__unit {
+  display: grid; justify-items: center; gap: 0.35rem;
+  padding: 1rem 0.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+.countdown__num {
+  font-family: 'PPYL Display', sans-serif; font-weight: 700;
+  font-size: clamp(1.8rem, 7vw, 2.8rem); line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.countdown__label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted); }
+.countdown__note { font-family: 'PPYL Display', sans-serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted); }
+.countdown__live { font-family: 'PPYL Display', sans-serif; font-size: 1.2rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.countdown.is-done { opacity: 0.5; }

@@ -111,6 +111,12 @@
   },
   "password": {
     "enter": "Enter with password",
-    "label": "Password"
+    "label": "Password",
+    "countdown": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds"
+    }
   }
 }
