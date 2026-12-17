@@ -35,7 +35,7 @@
     "featured": {
       "type": "featured-collection",
       "settings": {
-        "kicker": "First drop",
+        "kicker": "",
         "title": "Running hats",
         "collection": "frontpage",
         "products_to_show": 3,
