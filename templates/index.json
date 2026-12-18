@@ -93,8 +93,8 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "title": "Don't miss the drop",
-        "text": "<p>The first drop lands 12.20.2026. Sign up to hear about it first.</p>"
+        "title": "Stay in the loop",
+        "text": "<p>New colorways, restocks and club runs. Sign up to hear about them first.</p>"
       }
     }
   },
